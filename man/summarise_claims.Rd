@@ -4,15 +4,15 @@
 \alias{summarise_claims}
 \title{Summarise mock coding/billing data frame}
 \usage{
-summarise_claims(df, vars = c(dplyr::starts_with("days_"), dar))
+summarise_claims(.data, vars = c(dplyr::starts_with("days_"), dar))
 }
 \arguments{
-\item{df}{\verb{[data.frame]} data generated from \code{prep_claims(mock_claims())}}
+\item{.data}{`[data.frame]` data generated from `prep_claims(mock_claims())`}
 
-\item{vars}{\verb{[character]} variables to summarise, e.g. \code{c(days_srv, days_rec)}}
+\item{vars}{`[character]` variables to summarise, e.g. `c(days_srv, days_rec)`}
 }
 \value{
-A \link[tibble:tibble-package]{tibble}
+A [tibble][tibble::tibble-package]
 }
 \description{
 Summarise mock coding/billing data frame
@@ -25,11 +25,11 @@ x <- prep_claims(x)
 x
 
 summarise_claims(x) |>
-dplyr::glimpse()
+ dplyr::glimpse()
 
 dplyr::group_by(x,
-year = ymd::year(date_srv),
-month = ymd::month(date_srv)) |>
-summarise_claims() |>
-dplyr::glimpse()
+  year = ymd::year(date_srv),
+  month = ymd::month(date_srv)) |>
+ summarise_claims() |>
+ dplyr::glimpse()
 }

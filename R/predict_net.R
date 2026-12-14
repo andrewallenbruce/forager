@@ -9,11 +9,10 @@
 #' @template returns-default
 #' @examples
 #' predict_net(net_ex(), date, gct, earb, net, parb_120) |>
-#' dplyr::glimpse()
-#' @autoglobal
+#'   dplyr::glimpse()
 #' @export
-predict_net <- function(df, date, gct, earb, net, parb_120) {
-  df <- df |>
+predict_net <- function(.data, date, gct, earb, net, parb_120) {
+  df <- .data |>
     dplyr::mutate(
       date = lubridate::ymd({{ date }}),
       pct_paid = {{ net }} / {{ gct }},
@@ -52,18 +51,17 @@ predict_net <- function(df, date, gct, earb, net, parb_120) {
 
 #' Net Prediction Example Data
 #' @keywords internal
-#' @autoglobal
 #' @export
 net_ex <- function() {
-  load_ex("monthly_raw") |>
-    dplyr::select(
-      date,
-      gct = gross_charges,
-      earb = ending_ar,
-      net = net_payment,
-    ) |>
-    dplyr::mutate(
-      date = lubridate::ymd(date),
-      parb_120 = rep(c(0.021, 0.047, 0.075), 4)
-    )
+  x <- collapse::ss(
+    load_ex("monthly_raw"),
+    j = c("date", "gross_charges", "ending_ar", "net_payment")
+  )
+  collapse::setrename(
+    x,
+    gct = "gross_charges",
+    earb = "ending_ar",
+    net = "net_payment"
+  )
+  collapse::av(x, parb_120 = rep(c(0.021, 0.047, 0.075), 4L))
 }

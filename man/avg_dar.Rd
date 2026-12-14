@@ -4,40 +4,30 @@
 \alias{avg_dar}
 \title{Calculate Average Days in AR}
 \usage{
-avg_dar(df, date, gct, earb, dart = 35, by = c("month", "quarter"))
+avg_dar(.data, date, gct, earb, dart = 35, by = c("month", "quarter"))
 }
 \arguments{
-\item{df}{\verb{<data.frame>} or \verb{<tibble>}}
+\item{.data}{`<data.frame>` or `<tibble>`}
 
-\item{date}{column of \verb{<date>}s}
+\item{date}{column of `<date>`s}
 
-\item{gct}{\verb{<dbl>} column of total Gross Charges}
+\item{gct}{`<dbl>` column of total Gross Charges}
 
-\item{earb}{\verb{<dbl>} column of ending accounts receivable balances}
+\item{earb}{`<dbl>` column of ending accounts receivable balances}
 
-\item{dart}{\verb{[numeric]} Target Days in AR, default is \code{35} days}
+\item{dart}{`[numeric]` Target Days in AR, default is `35` days}
 
-\item{by}{\verb{[character]} string specifying the calculation period; one of
-\code{"month"}, \code{"quarter"}, or \code{"year"}; defaults to \code{"month"}}
+\item{by}{`[character]` string specifying the calculation period; one of
+`"month"`, `"quarter"`, or `"year"`; defaults to `"month"`}
 }
 \value{
-a \link[tibble:tibble-package]{tibble}
+a [tibble][tibble::tibble-package]
 }
 \description{
 Calculate Average Days in AR
 }
 \examples{
-avg_dar(df     = dar_ex(),
-        date   = date,
-        gct    = gross_charges,
-        earb   = ending_ar,
-        dart   = 35,
-        by = "month")
-
-avg_dar(df     = dar_ex(),
-        date   = date,
-        gct    = gross_charges,
-        earb   = ending_ar,
-        dart   = 35,
-        by = "quarter")
+(x <- dar_ex())
+avg_dar(x, date, gross_charges, ending_ar, 35, "month")
+avg_dar(x, date, gross_charges, ending_ar, 40, "quarter")
 }

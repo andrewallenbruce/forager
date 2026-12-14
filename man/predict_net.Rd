@@ -4,28 +4,28 @@
 \alias{predict_net}
 \title{Lirov's Net Payment Estimation}
 \usage{
-predict_net(df, date, gct, earb, net, parb_120)
+predict_net(.data, date, gct, earb, net, parb_120)
 }
 \arguments{
-\item{df}{\verb{<data.frame>} or \verb{<tibble>}}
+\item{.data}{`<data.frame>` or `<tibble>`}
 
-\item{date}{column of \verb{<date>}s}
+\item{date}{column of `<date>`s}
 
-\item{gct}{\verb{<dbl>} column of total Gross Charges}
+\item{gct}{`<dbl>` column of total Gross Charges}
 
-\item{earb}{\verb{<dbl>} column of ending accounts receivable balances}
+\item{earb}{`<dbl>` column of ending accounts receivable balances}
 
 \item{net}{column of net payments}
 
 \item{parb_120}{column of percentage of AR beyond 120 days old}
 }
 \value{
-a \link[tibble:tibble-package]{tibble}
+a [tibble][tibble::tibble-package]
 }
 \description{
 Lirov's Net Payment Estimation
 }
 \examples{
 predict_net(net_ex(), date, gct, earb, net, parb_120) |>
-dplyr::glimpse()
+  dplyr::glimpse()
 }

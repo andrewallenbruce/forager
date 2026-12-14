@@ -7,7 +7,7 @@
 mock_parbx()
 }
 \value{
-A \link[tibble:tibble-package]{tibble}
+A [tibble][tibble::tibble-package]
 }
 \description{
 Generate Mock PARBx data

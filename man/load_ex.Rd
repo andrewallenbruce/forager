@@ -7,10 +7,10 @@
 load_ex(name)
 }
 \arguments{
-\item{name}{\verb{[character]} name of example dataset}
+\item{name}{`[character]` name of example dataset}
 }
 \value{
-A \link[tibble:tibble-package]{tibble}
+A [tibble][tibble::tibble-package]
 }
 \description{
 Load example data

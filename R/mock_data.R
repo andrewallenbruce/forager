@@ -4,7 +4,6 @@
 #' @returns A [tibble][tibble::tibble-package]
 #' @examples
 #' mock_claims(rows = 100)
-#' @autoglobal
 #' @export
 mock_claims <- function(
   rows = 1000L,
@@ -37,7 +36,8 @@ mock_claims <- function(
     x,
     balance = cheapr::if_else_(date_adj == date_rec, 0L, charges),
     date_rec = cheapr::if_else_(ymax & balance > 0L & recs, NA, date_rec),
-    balance = cheapr::if_else_(!cheapr::is_na(date_rec), 0L, balance)) |>
+    balance = cheapr::if_else_(!cheapr::is_na(date_rec), 0L, balance)
+  ) |>
     collapse::roworderv("date_srv", decreasing = TRUE)
 
   if (days) {
@@ -62,7 +62,6 @@ mock_claims <- function(
 #' @returns A [tibble][tibble::tibble-package]
 #' @examples
 #' mock_parbx()
-#' @autoglobal
 #' @export
 mock_parbx <- function() {
   fastplyr::new_tbl(
@@ -110,7 +109,6 @@ prob <- function(x, upper = 1000000L) {
   x
 }
 
-#' @noRd
 PAYER_NAMES <- c(
   "Medicare",
   "Medicaid",

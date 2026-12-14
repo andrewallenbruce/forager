@@ -4,17 +4,17 @@
 \alias{bin_aging}
 \title{Apply 30-Day Aging Bins}
 \usage{
-bin_aging(df, ndays, bin_type = c("case", "chop"))
+bin_aging(.data, ndays, bin_type = c("case", "chop"))
 }
 \arguments{
-\item{df}{\verb{<data.frame>} or \verb{<tibble>}}
+\item{.data}{`<data.frame>` or `<tibble>`}
 
-\item{ndays}{\verb{<dbl>} column of counts of days elapsed to bin by}
+\item{ndays}{`<dbl>` column of counts of days elapsed to bin by}
 
-\item{bin_type}{\verb{<chr>} string specifying the bin type; one of "chop", "cut" or "ivs"}
+\item{bin_type}{`<chr>` string specifying the bin type; one of "chop", "cut" or "ivs"}
 }
 \value{
-a \link[tibble:tibble-package]{tibble}
+a [tibble][tibble::tibble-package]
 }
 \description{
 Apply 30-Day Aging Bins

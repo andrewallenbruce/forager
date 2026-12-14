@@ -38,28 +38,27 @@
 #'     month = clock::date_month_factor(dos),
 #'   ) |>
 #'   janitor::tabyl(ins_name, aging_bin, year)
-#' @autoglobal
 #' @export
-bin_aging <- function(df, ndays, bin_type = c("case", "chop")) {
+bin_aging <- function(.data, ndays, bin_type = c("case", "chop")) {
   switch(
     match.arg(bin_type),
     chop = dplyr::mutate(
-      df,
+      .data,
       aging_bin = santoku::chop_width(
         x = {{ ndays }},
         width = 30L,
-        start = 0,
+        start = 0L,
         left = FALSE,
         close_end = FALSE
       )
     ),
     case = dplyr::mutate(
-      df,
+      .data,
       aging_bin = dplyr::case_when(
-        dplyr::between({{ ndays }}, 0, 30) ~ "0-30",
-        dplyr::between({{ ndays }}, 31, 60) ~ "31-60",
-        dplyr::between({{ ndays }}, 61, 90) ~ "61-90",
-        dplyr::between({{ ndays }}, 91, 120) ~ "91-120",
+        dplyr::between({{ ndays }}, 0L, 30L) ~ "0-30",
+        dplyr::between({{ ndays }}, 31L, 60L) ~ "31-60",
+        dplyr::between({{ ndays }}, 61L, 90L) ~ "61-90",
+        dplyr::between({{ ndays }}, 91L, 120L) ~ "91-120",
         {{ ndays }} >= 121 ~ "121+"
       ),
       aging_bin = suppressWarnings(
@@ -82,12 +81,11 @@ bin_aging <- function(df, ndays, bin_type = c("case", "chop")) {
 #' @examples
 #' mock_claims(100)[c("date_srv", "charges", "payer")] |>
 #'   days_between(date_srv)
-#' @autoglobal
 #' @export
-days_between <- function(df, from, to = NULL) {
+days_between <- function(.data, from, to = NULL) {
   if (is.null(to)) {
     return(.add_class(dplyr::mutate(
-      df,
+      .data,
       days_elapsed = clock::date_count_between(
         {{ from }},
         clock::date_today(""),
@@ -96,7 +94,7 @@ days_between <- function(df, from, to = NULL) {
     )))
   }
   .add_class(dplyr::mutate(
-    df,
+    .data,
     days_elapsed = clock::date_count_between({{ from }}, {{ to }}, "day")
   ))
 }

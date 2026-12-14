@@ -6,6 +6,8 @@
 \alias{forager-package}
 \title{forager: Healthcare Revenue Cycle Analysis}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 The goal of forager is to provide a suite of analytic tools for healthcare revenue cycle management.
 }
 \seealso{
@@ -19,6 +21,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Andrew Allen Bruce \email{andrewallenbruce@gmail.com} [copyright holder]
+
+Authors:
+\itemize{
+  \item Andrew Allen Bruce \email{andrewallenbruce@gmail.com} [copyright holder]
+}
 
 }
 \keyword{internal}

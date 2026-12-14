@@ -9,23 +9,12 @@
 #'   `"month"`, `"quarter"`, or `"year"`; defaults to `"month"`
 #' @template returns-default
 #' @examples
-#' avg_dar(df     = dar_ex(),
-#'         date   = date,
-#'         gct    = gross_charges,
-#'         earb   = ending_ar,
-#'         dart   = 35,
-#'         by = "month")
-#'
-#' avg_dar(df     = dar_ex(),
-#'         date   = date,
-#'         gct    = gross_charges,
-#'         earb   = ending_ar,
-#'         dart   = 35,
-#'         by = "quarter")
-#' @autoglobal
+#' (x <- dar_ex())
+#' avg_dar(x, date, gross_charges, ending_ar, 35, "month")
+#' avg_dar(x, date, gross_charges, ending_ar, 40, "quarter")
 #' @export
 avg_dar <- function(
-  df,
+  .data,
   date,
   gct,
   earb,
@@ -34,8 +23,8 @@ avg_dar <- function(
 ) {
   by <- match.arg(by)
 
-  df <- dplyr::transmute(
-    df,
+  .data <- dplyr::transmute(
+    .data,
     date = clock::as_date({{ date }}),
     gct = {{ gct }},
     earb = {{ earb }},
@@ -45,17 +34,17 @@ avg_dar <- function(
   if (by == "quarter") {
     qtr_dates <- collapse::funique(
       lubridate::quarter(
-        df$date,
+        .data$date,
         type = "date_last"
       )
     ) |>
       lubridate::floor_date("month")
 
-    qtr_earb <- df |>
+    qtr_earb <- .data |>
       dplyr::filter(date %in% qtr_dates) |>
       dplyr::transmute(date, earb)
 
-    qtr_gct <- df |>
+    qtr_gct <- .data |>
       dplyr::group_by(
         date = lubridate::quarter(date, type = "date_last") |>
           lubridate::floor_date("month")
@@ -65,36 +54,30 @@ avg_dar <- function(
         ndip = sum(ndip)
       )
 
-    df <- dplyr::full_join(
+    .data <- dplyr::full_join(
       qtr_earb,
       qtr_gct,
       by = dplyr::join_by(date)
     )
   }
 
-  df |>
+  .data |>
     dplyr::mutate(
       adc = gct / ndip,
       dart = {{ dart }},
       dar = earb / adc,
       dar_pass = dplyr::case_when(dar < {{ dart }} ~ TRUE, TRUE ~ FALSE),
-
       # dar_diff = dar - {{ dart }},
-
       # Ratios: Ending AR to Gross Charges
       ratio_ideal = {{ dart }} / ndip,
       ratio_actual = earb / gct,
       ratio_diff = ratio_ideal - ratio_actual,
-
       # Ending AR Target
       earb_target = (gct * {{ dart }}) / ndip,
-
       # Ending AR Decrease Needed
       earb_diff = earb_target - earb,
-
       gct_pct = gct / (gct + earb),
       earb_pct = earb / (gct + earb)
-
       # Ending AR Percentage Decrease Needed
       # earb_diff_pct = earb_target / {{ earb }},
       # earb_gct_diff = {{ earb }} - {{ gct }},
@@ -104,12 +87,11 @@ avg_dar <- function(
 
 #' Days in AR Example Data
 #' @keywords internal
-#' @autoglobal
 #' @export
 dar_ex <- function() {
   dplyr::tibble(
     date = seq(
-      as.Date("2024-01-01"),
+      as.Date("2026-01-01"),
       by = "month",
       length.out = 12
     ),

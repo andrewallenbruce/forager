@@ -4,17 +4,17 @@
 \alias{days_between}
 \title{Calculate Number of Days Between Two Dates}
 \usage{
-days_between(df, from, to = NULL)
+days_between(.data, from, to = NULL)
 }
 \arguments{
-\item{df}{\verb{<data.frame>} or \verb{<tibble>}}
+\item{.data}{`<data.frame>` or `<tibble>`}
 
-\item{from}{\verb{[character]} column of start dates}
+\item{from}{`[character]` column of start dates}
 
-\item{to}{\verb{[character]} column of end dates}
+\item{to}{`[character]` column of end dates}
 }
 \value{
-a \link[tibble:tibble-package]{tibble}
+a [tibble][tibble::tibble-package]
 }
 \description{
 Calculate Number of Days Between Two Dates
