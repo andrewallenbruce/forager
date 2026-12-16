@@ -2,21 +2,21 @@
 
 ## PARBx
 
-PARB$x$, or *Percentage of Accounts Receivable Beyond $x$ Days*, is
+PARB$`x`$, or *Percentage of Accounts Receivable Beyond $`x`$ Days*, is
 exactly what it sounds like: monitoring the percentage of your AR
 balances as they age, in what are commonly referred to as aging
 “buckets” or “bins.” This idea, in and of itself, is not revolutionary,
-other than his suggestion to use PARB$x$ to resolve Days in AR’s
+other than his suggestion to use PARB$`x`$ to resolve Days in AR’s
 inability to highlight the overall behavior of Accounts Receivable. The
-innovation comes in the form of using the PARB$x$ data to create an
+innovation comes in the form of using the PARB$`x`$ data to create an
 index that tracks a payer’s performance month-to-month and annually:
 
-PARB$x$ data can then be used to calculate a BPI, or Billing Performance
-Index. BPI is a key billing performance characteristic because it’s an
-indicator of claims that are never paid. Obviously, the lower the index,
-the better the billing performance. But this statistic is meaningful
-only when considered in the context of the relative performance of other
-payers. Lirov (2009)
+PARB$`x`$ data can then be used to calculate a BPI, or Billing
+Performance Index. BPI is a key billing performance characteristic
+because it’s an indicator of claims that are never paid. Obviously, the
+lower the index, the better the billing performance. But this statistic
+is meaningful only when considered in the context of the relative
+performance of other payers. Lirov (2009)
 
 PARBx resolves the sensitivity issues of the DAR metric. It offers a
 simple billing process metric that’s not dependent on the charge. Its
@@ -63,6 +63,7 @@ payer rose or fell from November to December. Using {reactable} and
 {reactablefmtr} I can create an interactive table of the data:
 
 ``` r
+
 parbx_rank <- dplyr::tibble(
   payer = c(
     "Medicare Illinois",
@@ -103,6 +104,7 @@ parbx_rank
     #> 10 BCBS Pennsylvania     0.305     0.434        8       10          -2
 
 ``` r
+
 parbx_rank |>
   arrange(rank_dec) |> 
   mutate(dir = case_when(
@@ -151,6 +153,7 @@ parbx_rank |>
 [TABLE]
 
 ``` r
+
 parbx_rank |> 
   select(payer, parbx_nov, parbx_dec) |> 
   mutate(
@@ -209,6 +212,7 @@ in the index is a more robust performance metric, because it measures
 billing performance consistency over a longer time period.
 
 ``` r
+
 tibble(
   rank = 1:15,
   n_months = c(
@@ -273,25 +277,27 @@ tibble(
 ## Mock PARBx
 
 ``` r
+
 mock_parbx()
 ```
 
     #> # A tibble: 60 × 5
-    #>    date       month    payer       bin    aging
-    #>    <date>     <ord>    <fct>       <fct>  <dbl>
-    #>  1 2025-01-01 January  Molina      0-30   0.19 
-    #>  2 2025-01-01 January  Humana      31-60  0.29 
-    #>  3 2025-01-01 January  Lincoln     61-90  0.36 
-    #>  4 2025-01-01 January  Omaha       91-120 0.12 
-    #>  5 2025-01-01 January  Highmark    121+   0.037
-    #>  6 2025-02-01 February Mass Mutual 0-30   0.21 
-    #>  7 2025-02-01 February Oscar       31-60  0.018
-    #>  8 2025-02-01 February Athene      61-90  0.16 
-    #>  9 2025-02-01 February Highmark    91-120 0.35 
-    #> 10 2025-02-01 February Lincoln     121+   0.26 
+    #>    date       month    payer    bin    aging
+    #>    <date>     <ord>    <fct>    <fct>  <dbl>
+    #>  1 2025-01-01 January  Molina   0-30   0.56 
+    #>  2 2025-01-01 January  Elevance 31-60  0.088
+    #>  3 2025-01-01 January  Centene  61-90  0.089
+    #>  4 2025-01-01 January  HCSC     91-120 0.13 
+    #>  5 2025-01-01 January  Molina   121+   0.13 
+    #>  6 2025-02-01 February Medicare 0-30   0.019
+    #>  7 2025-02-01 February Aetna    31-60  0.49 
+    #>  8 2025-02-01 February Centene  61-90  0.20 
+    #>  9 2025-02-01 February Lincoln  91-120 0.029
+    #> 10 2025-02-01 February American 121+   0.26 
     #> # ℹ 50 more rows
 
 ``` r
+
 mock_parbx() |>
   mutate(aging_prop = fuimus::roundup(aging_prop * 100)) |> 
   pivot_wider(names_from = "aging_bin", 
@@ -326,10 +332,11 @@ mock_parbx() |>
 
     #> Error in `mutate()`:
     #> ℹ In argument: `aging_prop = fuimus::roundup(aging_prop * 100)`.
-    #> Caused by error:
-    #> ! object 'aging_prop' not found
+    #> Caused by error in `loadNamespace()`:
+    #> ! there is no package called 'fuimus'
 
 ``` r
+
 ex_prop <- mock_parbx() |> 
   pivot_wider(names_from = "aging_bin", 
               values_from = "aging_prop") |> 
@@ -343,6 +350,7 @@ ex_prop <- mock_parbx() |>
     #> ✖ Column `aging_bin` doesn't exist.
 
 ``` r
+
 ex_prop_payer <- mock_parbx() |> 
   pivot_wider(names_from = "aging_bin", 
               values_from = "aging_prop") |> 
@@ -355,6 +363,7 @@ ex_prop_payer <- mock_parbx() |>
     #> ✖ Column `aging_bin` doesn't exist.
 
 ``` r
+
 ex_prop |> 
   gt(rowname_col = "payer") |> 
   fmt_percent(decimals = 0) |>
@@ -380,6 +389,7 @@ ex_prop |>
     #> ! object 'ex_prop' not found
 
 ``` r
+
 ex_prop |> 
   reframe(
     payer,

@@ -3,12 +3,12 @@
 > ***Forager** (noun)*
 >
 > *A person that goes from place to place searching for things that they
-> can eat or use.*[¹](#fn1)
+> can eat or use.*[^1]
 
 > ***Ager** (noun)*
 >
 > *A person that calls from place to place searching for payment before
-> insurance can refuse.*[²](#fn2)
+> insurance can refuse.*[^2]
 
   
 
@@ -19,6 +19,7 @@
 You can install `forager` from [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("andrewallenbruce/forager")
 ```
@@ -26,6 +27,7 @@ pak::pak("andrewallenbruce/forager")
 ## 🔰 Usage
 
 ``` r
+
 library(tidyverse)
 library(clock)
 library(ymd)
@@ -36,6 +38,7 @@ library(fuimus)
 ## The Lifecycle of a Claim
 
 ``` r
+
 (x <- mock_claims(15000))
 ```
 
@@ -62,6 +65,7 @@ library(fuimus)
   
 
 ``` r
+
 (x <- prep_claims(x))
 ```
 
@@ -88,6 +92,7 @@ library(fuimus)
   
 
 ``` r
+
 summarise_claims(x) |> 
   glimpse()
 ```
@@ -107,6 +112,7 @@ summarise_claims(x) |>
 ```
 
 ``` r
+
 x |> 
   group_by(
     year = year(date_service),
@@ -138,6 +144,7 @@ x |>
   
 
 ``` r
+
 x |> 
   group_by(
     year = year(date_service),
@@ -171,6 +178,7 @@ x |>
 > Monthly
 
 ``` r
+
 tibble(
   date = date_build(2024, 1:12),
   gct  = rpois(12, 250000:400000),
@@ -210,6 +218,7 @@ tibble(
 > Quarterly
 
 ``` r
+
 tibble(
   date = date_build(2024, 1:12),
   gct  = rpois(12, 250000:400000),
@@ -251,11 +260,9 @@ This project is primarily maintained by [Andrew
 Bruce](https://github.com/andrewallenbruce). Other authors may
 occasionally assist with some of these duties.
 
-------------------------------------------------------------------------
+[^1]: <https://dictionary.cambridge.org/dictionary/english/forager>
 
-1.  <https://dictionary.cambridge.org/dictionary/english/forager>
-
-2.  Me.
+[^2]: Me.
 
 # Package index
 

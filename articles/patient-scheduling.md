@@ -25,6 +25,7 @@ The end dates in the final result will be +1 vs what is in your
 about if you use right open intervals, `[, )`.
 
 ``` r
+
 example_dates <- structure(
   list(
     apartment = c("A", "A", "A", "A", "B", "B", "B", "C", "C", "C"), 
@@ -79,6 +80,7 @@ example_dates
     #> 10 C         2022-10-01 2022-11-16 person in apartment
 
 ``` r
+
 ggplot(example_dates) + 
   geom_linerange(aes(xmin = start_date, 
                      xmax = end_date, 
@@ -101,6 +103,7 @@ ggplot(example_dates) +
 ![](patient-scheduling_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
+
 # Combine start/end into an interval vector
 example_dates2 <- example_dates |>
   mutate(range = iv(start_date, end_date), .keep = "unused")
@@ -123,6 +126,7 @@ example_dates2
     #> 10 C         person in apartment [2022-10-01, 2022-11-16)
 
 ``` r
+
 # Compute the complement per apartment
 empty_dates <- example_dates2 |>
   group_by(apartment) |>
@@ -140,6 +144,7 @@ empty_dates
     #> 3 C         [2022-08-26, 2022-10-01) apartment empty
 
 ``` r
+
 # Bind and sort
 apt_dates <- bind_rows(example_dates2, empty_dates) |>
   arrange(apartment, range) |>
@@ -175,6 +180,7 @@ Adapted from this [`ivs`
 example](https://stackoverflow.com/questions/72188780/grouping-dates-in-r-to-create-patient-episodes/72189705#72189705)
 
 ``` r
+
 df <- tribble(
   ~Patient.ID, ~Admitted.Date, ~Discharge.Date,
   810L,        "2020-12-15",    "2020-12-16",
@@ -196,6 +202,7 @@ df
     #> 4        810 2021-06-27    2021-07-03
 
 ``` r
+
 # Create an interval vector combining the hospital stay as:
 # [Admitted.Date, Discharge.Date)
 df <- df |>
@@ -213,6 +220,7 @@ df
     #> 4        810 [2021-06-27, 2021-07-03)
 
 ``` r
+
 # Assuming you have multiple patients, we will group by `Patient.ID`.
 # Then compute the non-overlapping interval "groups" per patient with `iv_groups()`
 df |>
@@ -227,6 +235,7 @@ df |>
     #> 2        810 [2021-06-17, 2021-07-03)
 
 ``` r
+
 # You can also see which "group" each stay fell in by using `iv_identify_group()`
 df |>
   group_by(Patient.ID) |>
@@ -267,6 +276,7 @@ operation
 [here](https://davisvaughan.github.io/ivs/reference/iv-splits.html#graphical-representation).
 
 ``` r
+
 df3 <- tribble(
   ~ID,       ~date1,       ~date2, ~char,
   15L, "2003-04-05", "2003-05-06",   "E",
@@ -310,6 +320,7 @@ df3
     #> 10    17 2012-02-28 2013-03-04 R       185 2012-08-31 [2012-02-28, 2013-03-04)
 
 ``` r
+
 ggplot(df3) + 
   geom_segment(aes(y = char, yend = char, x = date1, xend = date2), color = "darkgreen") +
   geom_text(aes(y = char, x = date_mid, label = char), fontface = "bold") + 
@@ -328,6 +339,7 @@ ggplot(df3) +
 ![](patient-scheduling_files/figure-html/unnamed-chunk-11-1.png)
 
 ``` r
+
 # For each ID, compute the "splits" for each interval.
 # This splits on all the endpoints and returns a list column
 df33 <- df3 |>
@@ -348,6 +360,7 @@ print(df33, n = 3)
     #> # ℹ 1 more variable: splits <list<iv<date>>>
 
 ``` r
+
 # Note how the total range of the splits vector matches the
 # range of the corresponding interval
 df33$interval[[1]]
@@ -357,6 +370,7 @@ df33$interval[[1]]
     #> [1] [2003-04-05, 2003-05-06)
 
 ``` r
+
 df33$splits[[1]]
 ```
 
@@ -366,6 +380,7 @@ df33$splits[[1]]
 ![](https://davisvaughan.github.io/ivs/reference/figures/splits.png)
 
 ``` r
+
 # From there we can unchop() the splits column so we can group on it
 df33 <- df33 |> unchop(splits)
 
@@ -392,6 +407,7 @@ df33
     #> # ℹ 1 more variable: splits <iv<date>>
 
 ``` r
+
 # Group by (ID, splits) and paste the `char` column elements together
 df33 |>
   group_by(ID, splits) |>
@@ -420,6 +436,7 @@ df33 |>
 ### Aggregate counts by month from start-stop ranged variables
 
 ``` r
+
 enrollments <- tribble(
   ~unique_name, ~enrollment_start, ~enrollment_end,
   "Amy",        "1, Jan, 2017",    "30, Sep, 2018",
@@ -458,6 +475,7 @@ enrollments
     #> 6 Samir       2017-04      2018-10
 
 ``` r
+
 # Create an interval vector, note that these are half-open intervals.
 # The month on the RHS is not included, which is why we added 1 to `end` above.
 enrollments <- enrollments |> 
@@ -477,6 +495,7 @@ enrollments
     #> 6 Samir       [2017-04, 2018-10)
 
 ``` r
+
 # We'll generate a sequence of months that will be part of the final result
 bounds <- range(enrollments$active)
 lower <- iv_start(bounds[[1]])
@@ -505,6 +524,7 @@ up all instances where `month[i]` is between any interval in
 `enrollments$active`
 
 ``` r
+
 months |> 
   mutate(count = iv_count_between(month, enrollments$active))
 ```
@@ -527,6 +547,7 @@ months |>
 ### Number of records open in a month, in dataset containing single records with start / end dates
 
 ``` r
+
 ds <- data.frame(
   record_id = c("00a", "00b", "00c"),
   record_start_date = as.Date(c("2020-01-16", "2020-03-25", "2020-02-22")),
@@ -553,6 +574,7 @@ ds
     #> 3       00c [2020-02-22, 2020-11-12)
 
 ``` r
+
 # Generate the months sequence to count along
 result <- tibble(
   month = date_seq(
@@ -590,6 +612,7 @@ result |>
 ### Generate new variable based on start and stop date
 
 ``` r
+
 tb <- read.table(header = T, 
 text = "   Machine   Start      Stop           ServiceType 
 1       XX 2014-12-04       NA          AA
@@ -623,6 +646,7 @@ tb
     #> 12      YY 2018-01-05       <NA>          AA
 
 ``` r
+
 tb|> 
   mutate(Stop = ifelse(Stop == "<NA>", Start, Stop),
          across(c(Start, Stop), ymd),
@@ -651,6 +675,7 @@ tb|>
 ### Aggregate Data by Month using start and end dates to calculate monthly disease prevelance
 
 ``` r
+
 ddf <- data.frame(patid=c("1","2","3","4","5","6","7"), 
                  
                  start_date=c("01/03/2016","24/08/2016", 
@@ -694,6 +719,7 @@ which gives us our n_disease iv_count_between() to count each time a
 month fell between a range, which gives us our n_total
 
 ``` r
+
 # Only need these cols
 ddf <- ddf |>
   select(start_date, end_date, disease_date)
@@ -732,6 +758,7 @@ ddf
     #> 7 [2016-09, 2016-11)      2016-10
 
 ``` r
+
 # Little helper to count the number of times each `needle` appears in `haystack`
 vec_count_matches <- function(needles, haystack) {
   out <- vec_rep(0L, times = vec_size(needles))
@@ -775,6 +802,7 @@ is even easier with iv_diff() and iv_count_includes(), which means you
 don’t need the custom vec_count_matches() helper at all:
 
 ``` r
+
 tibble(
   month = iv_diff(seq(from = from, to = to, by = 1)),
   n_disease = iv_count_includes(month, ddf$disease_date),
@@ -805,6 +833,7 @@ I have a dataframe that includes start_date and end_date for a given
 unit_id along with the unit’s group.
 
 ``` r
+
 data.frame(
   unit_id = c(1, 2, 3),
   start_date = as.Date(c("2019-01-01", "2019-02-05", "2020-01-12")),
@@ -830,6 +859,7 @@ proportion of pass would be 0.5. desired_df shows the output I expect
 for this example.
 
 ``` r
+
 data.frame(
   unit_id = c(1, 2, 3),
   start_date = as.Date(c("2019-01-01", "2019-02-05", "2020-01-12")),
@@ -848,6 +878,7 @@ I think ivs can help you, but I think you might be looking for
 iv_locate_overlaps() here:
 
 ``` r
+
 # Starting with the more complex example with the 4th row
 in_df <- tibble(unit_id = c(1,2,3,4),
                 start_date = as.Date(c("2019-01-01","2019-02-05","2020-01-12","2019-02-20")),
@@ -869,6 +900,7 @@ in_df
     #> 4       4 pass  [2019-02-20, 2020-01-30)
 
 ``` r
+
 # "find all units that have `start_date` and/or `end_date` within the dates for unit i"
 # So you are looking for "any" kind of overlap.
 # `iv_locate_overlaps()` does: "For each `needle`, find every location in `haystack`
@@ -897,6 +929,7 @@ locs
     #> 10       4        4
 
 ``` r
+
 # Slice `in_df` appropriately, keeping relevant columns needed to answer the question
 needles <- in_df[locs$needles, c("unit_id", "range")]
 haystack <- in_df[locs$haystack, c("group", "range")]
@@ -921,6 +954,7 @@ expanded_df
     #> 10       4 [2019-02-20, 2020-01-30) pass  [2019-02-20, 2020-01-30)
 
 ``` r
+
 # Compute the pass proportion per unit
 expanded_df |>
   group_by(unit_id) |>

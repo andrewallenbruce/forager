@@ -1,5 +1,9 @@
 # Changelog
 
+## forager 0.0.1.9004 (2026-12-13)
+
+- tidying up
+
 ## forager 0.0.1.9003 (2026-03-19)
 
 - This might just pass

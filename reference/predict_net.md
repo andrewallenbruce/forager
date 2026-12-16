@@ -5,12 +5,12 @@ Lirov's Net Payment Estimation
 ## Usage
 
 ``` r
-predict_net(df, date, gct, earb, net, parb_120)
+predict_net(.data, date, gct, earb, net, parb_120)
 ```
 
 ## Arguments
 
-- df:
+- .data:
 
   `<data.frame>` or `<tibble>`
 
@@ -42,7 +42,7 @@ a [tibble](https://tibble.tidyverse.org/reference/tibble-package.html)
 
 ``` r
 predict_net(net_ex(), date, gct, earb, net, parb_120) |>
-dplyr::glimpse()
+  dplyr::glimpse()
 #> Rows: 13
 #> Columns: 11
 #> $ date       <date> 2024-01-01, 2024-02-01, 2024-03-01, 2024-04-01, 2024-05-01…
