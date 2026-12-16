@@ -13,7 +13,7 @@
 #'       as.integer(date_adj - date_srv)
 #'     )
 #'   ) |>
-#'   bin_aging(dar, "chop") |>
+#'   bin_aging("dar", "chop") |>
 #'   dplyr::summarise(
 #'     n_claims = dplyr::n(),
 #'     balance = sum(balance, na.rm = TRUE),
@@ -25,13 +25,13 @@
 #'   "charges",
 #'   "payer"
 #' )] |>
-#'   days_between(date_srv) |>
-#'   bin_aging(days_elapsed)
+#'   days_between("date_srv") |>
+#'   bin_aging("days_elapsed")
 #'
 #' load_ex("aging_ex") |>
 #'   dplyr::select(dos, charges, ins_name) |>
-#'   days_between(dos) |>
-#'   bin_aging(days_elapsed) |>
+#'   days_between("dos") |>
+#'   bin_aging("days_elapsed") |>
 #'   dplyr::arrange(aging_bin) |>
 #'   dplyr::group_by(
 #'     year = clock::get_year(dos),
@@ -40,36 +40,39 @@
 #'   janitor::tabyl(ins_name, aging_bin, year)
 #' @export
 bin_aging <- function(.data, ndays, bin_type = c("case", "chop")) {
-  switch(
-    match.arg(bin_type),
-    chop = dplyr::mutate(
-      .data,
-      aging_bin = santoku::chop_width(
-        x = {{ ndays }},
-        width = 30L,
-        start = 0L,
-        left = FALSE,
-        close_end = FALSE
-      )
-    ),
-    case = dplyr::mutate(
-      .data,
-      aging_bin = dplyr::case_when(
-        dplyr::between({{ ndays }}, 0L, 30L) ~ "0-30",
-        dplyr::between({{ ndays }}, 31L, 60L) ~ "31-60",
-        dplyr::between({{ ndays }}, 61L, 90L) ~ "61-90",
-        dplyr::between({{ ndays }}, 91L, 120L) ~ "91-120",
-        {{ ndays }} >= 121 ~ "121+"
-      ),
-      aging_bin = suppressWarnings(
-        forcats::fct_relevel(
-          aging_bin,
-          c("0-30", "31-60", "61-90", "91-120", "121+"),
-          after = Inf
+  bin_type <- rlang::arg_match(bin_type, c("case", "chop"))
+
+  if (bin_type == "chop") {
+    return(
+      collapse::av(
+        .data,
+        aging_bin = santoku::chop_width(
+          x = .data[[ndays]],
+          width = 30L,
+          start = 0L,
+          left = FALSE,
+          close_end = FALSE
         )
       )
     )
+  }
+
+  .data <- collapse::av(
+    .data,
+    aging_bin = cheapr::case(
+      .data[[ndays]] >= 0L & .data[[ndays]] <= 30L ~ "0-30",
+      .data[[ndays]] >= 31L & .data[[ndays]] <= 60L ~ "31-60",
+      .data[[ndays]] >= 61L & .data[[ndays]] <= 90L ~ "61-90",
+      .data[[ndays]] >= 91L & .data[[ndays]] <= 120L ~ "91-120",
+      .data[[ndays]] >= 121L ~ "121+",
+      .default = NA_character_
+    )
   )
+
+  collapse::gv(.data, "aging_bin") <- cheapr::as_factor(
+    collapse::gv(.data, "aging_bin")
+  )
+  return(.data)
 }
 
 #' Calculate Number of Days Between Two Dates
@@ -80,21 +83,12 @@ bin_aging <- function(.data, ndays, bin_type = c("case", "chop")) {
 #' @template returns-default
 #' @examples
 #' mock_claims(100)[c("date_srv", "charges", "payer")] |>
-#'   days_between(date_srv)
+#'   days_between("date_srv")
 #' @export
-days_between <- function(.data, from, to = NULL) {
-  if (is.null(to)) {
-    return(.add_class(dplyr::mutate(
-      .data,
-      days_elapsed = clock::date_count_between(
-        {{ from }},
-        clock::date_today(""),
-        "day"
-      )
-    )))
-  }
-  .add_class(dplyr::mutate(
+days_between <- function(.data, from, to = clock::date_today("")) {
+  collapse::av(
     .data,
-    days_elapsed = clock::date_count_between({{ from }}, {{ to }}, "day")
-  ))
+    days_elapsed = clock::date_count_between(.data[[from]], to, "day")
+  ) |>
+    .add_class()
 }

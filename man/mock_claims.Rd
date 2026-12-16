@@ -7,12 +7,12 @@
 mock_claims(rows = 1000L, days = FALSE)
 }
 \arguments{
-\item{rows}{`<int>` number of rows to generate}
+\item{rows}{\verb{<int>} number of rows to generate}
 
-\item{days}{`<lgl>` add counts of days between events}
+\item{days}{\verb{<lgl>} add counts of days between events}
 }
 \value{
-A [tibble][tibble::tibble-package]
+A \link[tibble:tibble-package]{tibble}
 }
 \description{
 Generate mock coding/billing data frame

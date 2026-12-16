@@ -7,14 +7,14 @@
 bin_aging(.data, ndays, bin_type = c("case", "chop"))
 }
 \arguments{
-\item{.data}{`<data.frame>` or `<tibble>`}
+\item{.data}{\verb{<data.frame>} or \verb{<tibble>}}
 
-\item{ndays}{`<dbl>` column of counts of days elapsed to bin by}
+\item{ndays}{\verb{<dbl>} column of counts of days elapsed to bin by}
 
-\item{bin_type}{`<chr>` string specifying the bin type; one of "chop", "cut" or "ivs"}
+\item{bin_type}{\verb{<chr>} string specifying the bin type; one of "chop", "cut" or "ivs"}
 }
 \value{
-a [tibble][tibble::tibble-package]
+a \link[tibble:tibble-package]{tibble}
 }
 \description{
 Apply 30-Day Aging Bins
@@ -28,7 +28,7 @@ mock_claims(1000) |>
       as.integer(date_adj - date_srv)
     )
   ) |>
-  bin_aging(dar, "chop") |>
+  bin_aging("dar", "chop") |>
   dplyr::summarise(
     n_claims = dplyr::n(),
     balance = sum(balance, na.rm = TRUE),
@@ -40,13 +40,13 @@ mock_claims(100)[c(
   "charges",
   "payer"
 )] |>
-  days_between(date_srv) |>
-  bin_aging(days_elapsed)
+  days_between("date_srv") |>
+  bin_aging("days_elapsed")
 
 load_ex("aging_ex") |>
   dplyr::select(dos, charges, ins_name) |>
-  days_between(dos) |>
-  bin_aging(days_elapsed) |>
+  days_between("dos") |>
+  bin_aging("days_elapsed") |>
   dplyr::arrange(aging_bin) |>
   dplyr::group_by(
     year = clock::get_year(dos),

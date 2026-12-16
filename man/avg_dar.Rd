@@ -7,21 +7,21 @@
 avg_dar(.data, date, gct, earb, dart = 35, by = c("month", "quarter"))
 }
 \arguments{
-\item{.data}{`<data.frame>` or `<tibble>`}
+\item{.data}{\verb{<data.frame>} or \verb{<tibble>}}
 
-\item{date}{column of `<date>`s}
+\item{date}{column of \verb{<date>}s}
 
-\item{gct}{`<dbl>` column of total Gross Charges}
+\item{gct}{\verb{<dbl>} column of total Gross Charges}
 
-\item{earb}{`<dbl>` column of ending accounts receivable balances}
+\item{earb}{\verb{<dbl>} column of ending accounts receivable balances}
 
-\item{dart}{`[numeric]` Target Days in AR, default is `35` days}
+\item{dart}{\verb{[numeric]} Target Days in AR, default is \code{35} days}
 
-\item{by}{`[character]` string specifying the calculation period; one of
-`"month"`, `"quarter"`, or `"year"`; defaults to `"month"`}
+\item{by}{\verb{[character]} string specifying the calculation period; one of
+\code{"month"}, \code{"quarter"}, or \code{"year"}; defaults to \code{"month"}}
 }
 \value{
-a [tibble][tibble::tibble-package]
+a \link[tibble:tibble-package]{tibble}
 }
 \description{
 Calculate Average Days in AR

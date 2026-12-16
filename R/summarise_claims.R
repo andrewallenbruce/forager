@@ -52,7 +52,7 @@ prep_claims <- function(.data, ...) {
         date_rec
       )
     ) |>
-    bin_aging(dar) |>
+    bin_aging("dar") |>
     dplyr::select(
       id,
       payer,

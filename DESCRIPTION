@@ -31,6 +31,7 @@ Imports:
 Suggests:
     janitor (>= 2.2.1),
     knitr,
+    rmarkdown,
     testthat (>= 3.3.2),
     tibble (>= 3.3.1),
     ymd (>= 0.1.7)
@@ -40,9 +41,8 @@ Remotes:
     github::hughjonesd/santoku
 Config/Needs/website: ivs, gt, gtExtras, ggplot2, ggforce, scales,
     ggrepel, ggthemes, rmarkdown
-Config/roxyglobals/filename: generated-globals.R
-Config/roxyglobals/unique: TRUE
 Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 Config/roxygen2/version: 8.1.2
+Roxygen: list(markdown = TRUE, roclets = c("collate", "namespace", "rd"))

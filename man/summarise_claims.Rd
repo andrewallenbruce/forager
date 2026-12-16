@@ -7,12 +7,12 @@
 summarise_claims(.data, vars = c(dplyr::starts_with("days_"), dar))
 }
 \arguments{
-\item{.data}{`[data.frame]` data generated from `prep_claims(mock_claims())`}
+\item{.data}{\verb{[data.frame]} data generated from \code{prep_claims(mock_claims())}}
 
-\item{vars}{`[character]` variables to summarise, e.g. `c(days_srv, days_rec)`}
+\item{vars}{\verb{[character]} variables to summarise, e.g. \code{c(days_srv, days_rec)}}
 }
 \value{
-A [tibble][tibble::tibble-package]
+A \link[tibble:tibble-package]{tibble}
 }
 \description{
 Summarise mock coding/billing data frame

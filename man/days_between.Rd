@@ -4,22 +4,22 @@
 \alias{days_between}
 \title{Calculate Number of Days Between Two Dates}
 \usage{
-days_between(.data, from, to = NULL)
+days_between(.data, from, to = clock::date_today(""))
 }
 \arguments{
-\item{.data}{`<data.frame>` or `<tibble>`}
+\item{.data}{\verb{<data.frame>} or \verb{<tibble>}}
 
-\item{from}{`[character]` column of start dates}
+\item{from}{\verb{[character]} column of start dates}
 
-\item{to}{`[character]` column of end dates}
+\item{to}{\verb{[character]} column of end dates}
 }
 \value{
-a [tibble][tibble::tibble-package]
+a \link[tibble:tibble-package]{tibble}
 }
 \description{
 Calculate Number of Days Between Two Dates
 }
 \examples{
 mock_claims(100)[c("date_srv", "charges", "payer")] |>
-  days_between(date_srv)
+  days_between("date_srv")
 }
