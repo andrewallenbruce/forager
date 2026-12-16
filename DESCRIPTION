@@ -40,7 +40,7 @@ VignetteBuilder:
 Remotes: 
     github::hughjonesd/santoku
 Config/Needs/website: ivs, gt, gtExtras, ggplot2, ggforce, scales,
-    ggrepel, ggthemes, rmarkdown
+    ggrepel, ggthemes, rmarkdown, wakefield
 Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
