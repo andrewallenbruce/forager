@@ -29,7 +29,6 @@ Imports:
     vctrs (>= 0.7.4),
     withr (>= 3.0.3)
 Suggests:
-    fuimus,
     janitor (>= 2.2.1),
     knitr,
     testthat (>= 3.3.2),
@@ -38,7 +37,6 @@ Suggests:
 VignetteBuilder: 
     knitr
 Remotes: 
-    github::andrewallenbruce/fuimus,
     github::hughjonesd/santoku
 Config/Needs/website: ivs, gt, gtExtras, ggplot2, ggforce, scales,
     ggrepel, ggthemes, rmarkdown
